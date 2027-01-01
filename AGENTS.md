@@ -63,7 +63,7 @@ Headers live in `src/include/`. Third-party code copied into the repository live
 ## Commands
 
 ```bash
-# Windows from Git Bash: activate the environment (.env provides the MSVC LIB and INCLUDE paths)
+# Windows from Git Bash: activate the environment (.env provides the MSVC LIB, INCLUDE and MSVC_BIN_PATHS: the folders of cl, added to PATH)
 source py_env.sh active
 
 # Configure and build (CMake + Ninja)

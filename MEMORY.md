@@ -21,8 +21,8 @@ Long-term memory. Stable rules live in `AGENTS.md`. This file keeps the descript
 
 > Overwritten at every checkpoint (skill `memory-updater`). History lives in the session log.
 
-- **Updated on:** 2027-01-01 (checkpoint 42: 1.3.0 rebuilt and verified on the Mac after the repository was recreated; the user commits, tags and uploads).
-- **Goal:** keep the project restartable cold: releases 1.0.0, 1.1.0 and 1.2.0 are out (old tags, to be recreated in the new repository); version 1.3.0 (graphics: logs and flames) is rebuilt and verified on the Mac and on Windows, waiting for the user's commit, tag `1.3.0` and upload.
+- **Updated on:** 2027-01-01 (checkpoint 43, before compaction; after the repository was recreated: history now starts at `fba8ba5 Initial commit`, then `d8cef6c init repo` and `6e14acb init sub modules`; the old hashes `caa28c9`, `e1570ec`, `8bdb1c0` and the old tags are not in this repository).
+- **Goal:** keep the project restartable cold: releases 1.0.0, 1.1.0 and 1.2.0 are out (old tags, to be recreated in the new repository); version 1.3.0 (graphics: logs and flames) is rebuilt and verified, waiting for the user's commit, tag `1.3.0` and upload.
 - **Version:** 1.3.0 in `CMakeLists.txt`, `CHANGELOG.md`, `README.md` and the site `docs/index.html`; committed in the recreated repository (`d8cef6c init repo` holds the 1.3.0 sources and the fixed `py_env.sh`; `6e14acb` adds the sub-module links). Tag `1.3.0` not created yet.
 - **Done:**
   - 1.3.0 (graphics only; simulation logic as before, except the wider flame base `FIRE_BED_WIDTH_RATIO` 0.65): `src/log_bed.c` (pure) draws one log as a cylinder with six light levels, rounded ends, jagged top rising to the right (6-8 rows, at most 40% of the terminal rows), bark streaks, charred tongues, embers and fire licks; the log lowers as the wood burns (`fire_sim_wood_permille`); it stands on the last terminal row, under the grey status bar (kept as it was); the flames are drawn 12% of the height higher (max 4 rows) with a vertical blend (`fire_sim_view_heat`), base fixed. Audited (code-audit) and all findings applied. Mutation 310 killed, 27 survivors (26 accepted plus the equivalent `f137`).
@@ -32,12 +32,11 @@ Long-term memory. Stable rules live in `AGENTS.md`. This file keeps the descript
   - Audio: miniaudio, FLAC embedded at build time, sound events, mute, quit splash, `--no-audio`. Sounds replaced by the user: all eight files in `assets/` are the user's now.
   - macOS port: build with ncurses 6.6 from the submodule (CMake `ExternalProject`), spark colour pair budget (32 levels on macOS, 37 on Windows), sanitizers clean.
   - Release package: `release-package` skill (`make_release.py`), zips for Windows and macOS. The user tested and published on GitHub.
-- **In progress:** nothing in the code. 1.3.0 verified on the Mac (2027-01-01): Release build 0 warnings, CTest 12/12, ruff and pytest ok, `--help` ok, the extracted binary holds the screen saver assertion while running and drops it after `Q`, 19 spark levels measured. Pending for the user: commit, tag `1.3.0`, upload both zips.
+- **In progress:** nothing in the code. 1.3.0 Windows zip rebuilt with `make_release.py 1.3.0` (Release, 0 warnings, CTest 12/12, `--help` ok). Pending for the user: commit, tag `1.3.0`, macOS zip on the Mac (spark levels 19 expected), upload of both zips to GitHub, recreate the old tags `1.0.0`, `1.1.0`, `1.2.0` if wanted.
 - **Next steps:** (1) user: commit; build the macOS zip on the Mac (`python3 -B .agents/skills/release-package/scripts/make_release.py 1.3.0`) and check the spark levels there (19 expected); (2) user: tag `1.3.0`, upload both zips to GitHub; (3) the site screenshots in `assets/img_*.png` show the old logs: the user may retake them (the site shows whatever is in `assets/`); (4) later, on request only: Linux, DYING and EMBERS timing, `mutate_posix.py` docstring, condensing `MEMORY.md` (about 80 KB; not now, user decision).
-- **Uncommitted changes:** `MEMORY.md` (this checkpoint only). The code, `CHANGELOG.md`, `README.md`, `docs/index.html` and `CMakeLists.txt` are committed in the recreated repository (HEAD `9b9ae6e updated docs`). Run `git status --short` and `git log --oneline -3` first.
+- **Uncommitted changes:** `py_env.sh` (MSVC_BIN_PATHS support), `AGENTS.md` (one line: the `.env` variable for `cl`) and `MEMORY.md`. The sub-modules are unchanged.
 - **Release (current):**
-  - 1.3.0 macOS (rebuilt 2027-01-01 from a clean `build/`): `tmp/release/little_fire-1.3.0-macos-arm64.zip`, 3177 KiB (binary 3692264 bytes, plus `LICENSE`), SHA-256 `83d3c2251b6b5e74aa5bbc39846c73a2be80034044d7b610ed6701b7e691b0a3`. Checks: CTest 12/12, 0 warnings, `--help` ok, system libraries only. The user verified the Windows side; the Mac side is verified here.
-  - 1.3.0 Windows (rebuilt 2026-12-31 after the repository was recreated): `tmp/release/little_fire-1.3.0-windows-x64.zip`, 3058 KiB, SHA-256 `6b51f0b2179e02924a8673a4d0a12add783ed0fbeee764b8eeed749ebf79acb3`; contents `little_fire.exe` (3526656 bytes; equals `build/little_fire.exe`) and `LICENSE`. The previous zip (`1d78552f…7a07`) differs only in the PE timestamps (4 bytes at offset 264 and 3 bytes near the end): same code. 1.3.0 macOS: not built yet (the Mac).
+  - 1.3.0 Windows (rebuilt 2027-01-01 after the repository was recreated): `tmp/release/little_fire-1.3.0-windows-x64.zip`, 3058 KiB, SHA-256 `6b51f0b2179e02924a8673a4d0a12add783ed0fbeee764b8eeed749ebf79acb3`; contents `little_fire.exe` (3526656 bytes; equals `build/little_fire.exe`) and `LICENSE`. The previous zip (`1d78552f…7a07`) differs only in the PE timestamps (4 bytes at offset 264 and 3 bytes near the end): same code. 1.3.0 macOS: not built yet (the Mac).
   - 1.2.0 Windows: `tmp/release/little_fire-1.2.0-windows-x64.zip`, SHA-256 `ff1e8128…113abd` (3056 KiB), built from `e1570ec`, committed in `3911b26`.
   - 1.2.0 macOS: `little_fire-1.2.0-macos-arm64.zip`, SHA-256 `543a8543…d7f4e` (3100 KiB), built on the Mac; the user verified it there.
   - Previous: 1.1.0 Windows `8c2bf822…7e63`, macOS `f7dc5ece…0e533`; 1.0.0 Windows `12b14ff5…e728e11`, macOS `0e4242ba…525dd`.
@@ -47,7 +46,7 @@ Long-term memory. Stable rules live in `AGENTS.md`. This file keeps the descript
 - **Verified by the user:** Windows console (all checks). macOS Terminal (Apple Silicon): sparks, fire, colours, ignition, extinguish, help box, bed strip, wood burn-down, sound. Release tests: CTest 10/10 on both platforms.
 - **Decisions and open questions (closed by the user on 2026-12-27, "per me è tutto ok"):** nothing is open for 1.0.0. Kept as they are: steam burst clipping (accepted); spark density at the spec limits (2 pops, 1 fireworks, cap 4); 8-colour fallback without an extra shade (charred wood is invisible there); origin of the sound files (the user's responsibility); frame-rate check in the console (accepted). Not verified and not claimed: Linux.
 - **Restart notes:**
-  - Windows build: `source py_env.sh active`, then `cmake --build build`. Close `little_fire.exe` first (LNK1168). `export MSYS_NO_PATHCONV=1` before `cl` commands.
+  - Windows build: `source py_env.sh active`, then `cmake --build build`. Close `little_fire.exe` first (LNK1168). `cl` is found through `MSVC_BIN_PATHS` in `.env` (the folders are put in `PATH` by `py_env.sh`, Windows only); if `cl` is missing, check that variable first. `export MSYS_NO_PATHCONV=1` before `cl` commands.
   - macOS build: `cmake -S . -B build -G Ninja`, then `cmake --build build`. The first build takes about 70 s (ncurses from `source_app/ncurses`). On a clean clone run `git submodule update --init source_app/ncurses` first.
   - Tests: `ctest --test-dir build --output-on-failure` (macOS: `timeout 300 ctest --test-dir build -j8`).
   - Terminal runs: always with `timeout`. A smoke test without it blocked for 20 minutes. Recipe: `(sleep 3; printf 'q') | timeout 15 script -q /dev/null sh -c 'stty cols 100 rows 30; exec env -u TERMINFO -u TERMINFO_DIRS TERM=xterm-256color ./build/little_fire --no-audio'`.
@@ -88,6 +87,7 @@ Long-term memory. Stable rules live in `AGENTS.md`. This file keeps the descript
 | 2026-12-31 | Audit of iteration 1.3: static asserts for the log band and the lick window; four tests added for gaps found by new mutants (`l13`-`l16`, `f131`, `f132`, `p59`) | Code audit on the uncommitted work: no wrong behaviour found; visible or API changes (B1-B3, D1, T1, proposals) left to the user |
 | 2026-12-31 | Audit follow-up (user: apply all): proportional flame rise (12%, max 4) with a vertical blend (`fire_sim_view_heat`); logs lower with the wood left (`fire_sim_wood_permille`, `log_bed_cell`); bark streaks; embers on the wood; band at most 40% of the rows; `palette_wood_color` removed | Findings B2-B4, D1, T1 and the proposals of the audit. Measured: per-cell colour work 0.6 ms at 480x200 (3.6% of a frame); embers 22-29% of the wood cells at margin 2; 76 colour pairs (macOS spark levels 19) |
 | 2026-12-31 | Version 1.3.0 for the graphics iteration (logs and flames); README status and architecture, site text and zip names updated | User: "prepariamo la ver. 1.3.0". Minor bump: new look, no change to keys, sounds or the fire cycle. The base width 0.5 to 0.65 changes the flame base (documented in the CHANGELOG) |
+| 2027-01-01 | `py_env.sh` puts the folders of `MSVC_BIN_PATHS` (in `.env`, Windows only, `d:/...` list separated by `;`) in front of `PATH`, so `cl` is found without a `PATH` line | User: "avevamo preparato la direttiva: MSVC_BIN_PATHS". The variable already existed in `.env` but nothing used it. Checked in a copy (bash and zsh, no growth on a second `source`, no effect on a non-Windows `uname`) and with the real `.env` (`cl` found, `cl` prints its banner) |
 | 2026-12-31 | Iteration 1.3, round 7: the fire drawn 4 rows higher (`FIRE_VIEW_SHIFT_ROWS`), logs unchanged | User: raise the whole fire by 4 pixel rows, to show more of the hot part and more gradation toward the cold part. Renderer only; the simulation is not changed |
 | 2026-12-27 | Spark levels with three fires on macOS stay at 20 (Windows 37) | The compact pair budget of ncurses (cap 255) gives 20 levels; the user accepted them after the visual check in the Mac Terminal |
 | 2026-12-27 | Key C cycles the flames red, blue, green, red. Red is the start (the orange fire) | User request (iteration 2) |
@@ -664,7 +664,7 @@ Entries are in chronological order. Pre-compaction checkpoints are merged into t
 - **Open:** tag `1.3.0`, macOS zip, upload, new site screenshots, `MEMORY.md` condensing (about 90 KB, user decision: not now).
 - **Also missing now:** `source_app/` is empty (the three submodules `PDCursesMod`, `miniaudio`, `ncurses` are not checked out), so the project does not build until the user restores `.git` and runs `git submodule update --init`. Not touched by the agent (rule 4).
 
-### 2026-12-31 — Version 1.3.0 rebuilt after the repository was recreated
+### 2027-01-01 — Version 1.3.0 rebuilt after the repository was recreated
 
 - **Request (user):** rebuild 1.3.0 to verify that everything is in order; then publish again.
 - **State found:** the repository was recreated. `git status` clean; history `fba8ba5 Initial commit`, `d8cef6c init repo`, `6e14acb init sub modules` (the last one adds the three sub-modules as links); no tags; remote `origin` = `git@github.com:goldfix/little_fire.git`; branch `main`. Sub-modules at `6a51cb8e` (PDCursesMod), `877ea4a7` (miniaudio), `b5aed32d` (ncurses v6.6), all clean.
@@ -672,10 +672,16 @@ Entries are in chronological order. Pre-compaction checkpoints are merged into t
 - **Result:** Release build 0 warnings; CTest 12/12; `--help` ok; zip SHA-256 `6b51f0b2…79ac` (see section 2). `build/` is now in Release (it was Debug before).
 - **Not done (user):** commit, tag, upload, recreate old tags. The agent did not commit or tag.
 
-### 2027-01-01 — Version 1.3.0 rebuilt and verified on the Mac
+### 2027-01-01 — `MSVC_BIN_PATHS` used by `py_env.sh`
 
-- **Request (user):** the user checked everything on Windows and published 1.3.0 again; repeat the same verification and build on the Mac, then publish.
-- **Build:** `make_release.py 1.3.0` from a clean `build/` (Release), log `tmp/release_130_mac.log`. Warnings 0, CTest 12/12, `--help` ok, system libraries only. Zip `tmp/release/little_fire-1.3.0-macos-arm64.zip`, SHA-256 `83d3c225…91b0a3`.
-- **Checks:** `build/` back to Debug: 0 warnings, CTest 12/12, ruff clean, pytest 11/11. `docs/index.html` names both 1.3.0 zips. Zip extracted and run in a pty: screen saver assertion present while running, gone after `Q`; alternate screen entered and left.
-- **Spark levels (macOS):** measured 19 with a probe in `tmp/probe/` (`render_init` on 256 colours, `COLOR_PAIRS` 256): matches the CHANGELOG. The probe was deleted.
-- **Notes:** the first build attempt of this session was blocked by the command allow-list (a pipe chain) and was redone with plain commands. The consistency check warns about the size of MEMORY.md (91 KiB): the user decided to condense later, not now.
+- **Request (user):** "avevamo preparato la direttiva: MSVC_BIN_PATHS". The variable is in `.env` (folders of the MSVC tools, `d:/...`, separated by `;`), but no file of the project read it: `py_env.sh` only exported it.
+- **Done:** `py_env.sh` adds the folders in front of `PATH` (Windows only, each once, `d:/` turned into `/d/`, spaces kept). The user's `.env` is not changed. Original in `tmp/py_env.sh.before_msvc`.
+- **Checked:** a copy with a synthetic `.env` (same format, duplicate, trailing slash, backslash): bash and zsh OK, second `source` does not grow `PATH`, fake `uname` Linux: no change. Real `.env`: `source py_env.sh active` finds `cl` (banner printed). The full release was not run again with this change.
+
+### 2027-01-01 — Pre-compaction checkpoint 43
+
+- **Request (user):** prepare the compaction (after the 1.3.0 rebuild and the `MSVC_BIN_PATHS` change).
+- **State:** `git status`: `py_env.sh`, `AGENTS.md` and `MEMORY.md` modified, nothing else. Tag `1.3.0` not created; zips: Windows 1.3.0 rebuilt (SHA in section 2), macOS 1.3.0 still to build on the Mac.
+- **Checked by the agent in this session:** the release script needs `cl` in `PATH`; the tool shell of this session does not have it; `.env` `MSVC_BIN_PATHS` now feeds `PATH` through `py_env.sh` (tested in a copy and with the real `.env`).
+- **Open (user):** commit `py_env.sh`, `AGENTS.md` and `MEMORY.md`; tag `1.3.0`; upload the zips; macOS zip; optional recreation of the old tags; `MEMORY.md` condensing (92 KiB, decided by the user later, not now).
+- **Notes:** the consistency check warns that `py_env.sh` changed "after the checkpoint" because it compares dates by day: the change is listed under "Uncommitted changes", so the warning is expected.

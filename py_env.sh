@@ -80,6 +80,33 @@ _trim() {
     printf '%s' "${s}"
 }
 
+# Adds the folders of MSVC_BIN_PATHS (Windows only) in front of PATH, once each. The value is
+# a list separated by ';' with Windows paths ("d:/..."); they are written in the MSYS form
+# ("/d/...") that the shell needs. Spaces in folder names are kept.
+_add_msvc_bin_paths() {
+    local list="$1" entry drive add=""
+    while IFS= read -r entry; do
+        entry="$(_trim "${entry}")"
+        [ -z "${entry}" ] && continue
+        entry="${entry//\\//}"
+        case "${entry}" in
+            [A-Za-z]:/*)
+                drive="$(printf '%s' "${entry:0:1}" | tr '[:upper:]' '[:lower:]')"
+                entry="/${drive}${entry:2}"
+                ;;
+        esac
+        entry="${entry%/}"
+        case ":${PATH}:${add}:" in
+            *":${entry}:"*) continue ;;
+        esac
+        add="${add:+${add}:}${entry}"
+    done <<EOF
+$(printf '%s' "${list}" | tr ';' '\n')
+EOF
+    [ -n "${add}" ] && export PATH="${add}:${PATH}"
+    return 0
+}
+
 _is_valid_var_name() {
     local name="$1"
     case "${name}" in
@@ -132,6 +159,10 @@ _load_dotenv() {
                     fi
                     ;;
             esac
+        fi
+
+        if [ "${key}" = "MSVC_BIN_PATHS" ] && [ "${is_win}" -eq 1 ]; then
+            _add_msvc_bin_paths "${val}"
         fi
 
         if [ "${key}" = "PATH" ]; then
