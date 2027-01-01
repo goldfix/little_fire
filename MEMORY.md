@@ -62,7 +62,7 @@ Long-term memory. Stable rules live in `AGENTS.md`. This file keeps the descript
     - The main loop must call `audio_update()` also in the idle branch, after the sleep: the audio clock sets the cooldowns.
     - miniaudio with `noDevice` needs `channels` and `sampleRate` set; one-shots are decoded at the engine sample rate.
     - MSVC C4223: do not index a returned struct directly; use a helper.
-    - Sources are CRLF on Windows (`core.autocrlf`): normalise when patching.
+    - Line endings are LF everywhere (repository and working tree, `.gitattributes` `* text=auto eol=lf`, set by the user on 2027-01-01). New files and patches must be LF; a CRLF file is a mistake.
     - Render and sound: only in a real console (rule 19). Tests cannot see or hear. Never redirect the stdout of a curses program.
     - Never run `make install` of ncurses into a user folder: `tic` writes terminfo files there (this happened on the Mac and was cleaned up). The build uses `install.libs` only.
   - Scratch: `tmp/` is git-ignored. `tmp/audio_probe/` holds real-device probes (`device.c`, `density.c`, `check_tracks.c`) and build leftovers; `tmp/doc_backup_2026-12-27/` holds the copies of the documents before this compression.
@@ -89,6 +89,7 @@ Long-term memory. Stable rules live in `AGENTS.md`. This file keeps the descript
 | 2026-12-31 | Audit follow-up (user: apply all): proportional flame rise (12%, max 4) with a vertical blend (`fire_sim_view_heat`); logs lower with the wood left (`fire_sim_wood_permille`, `log_bed_cell`); bark streaks; embers on the wood; band at most 40% of the rows; `palette_wood_color` removed | Findings B2-B4, D1, T1 and the proposals of the audit. Measured: per-cell colour work 0.6 ms at 480x200 (3.6% of a frame); embers 22-29% of the wood cells at margin 2; 76 colour pairs (macOS spark levels 19) |
 | 2026-12-31 | Version 1.3.0 for the graphics iteration (logs and flames); README status and architecture, site text and zip names updated | User: "prepariamo la ver. 1.3.0". Minor bump: new look, no change to keys, sounds or the fire cycle. The base width 0.5 to 0.65 changes the flame base (documented in the CHANGELOG) |
 | 2027-01-01 | `py_env.sh` puts the folders of `MSVC_BIN_PATHS` (in `.env`, Windows only, `d:/...` list separated by `;`) in front of `PATH`, so `cl` is found without a `PATH` line | User: "avevamo preparato la direttiva: MSVC_BIN_PATHS". The variable already existed in `.env` but nothing used it. Checked in a copy (bash and zsh, no growth on a second `source`, no effect on a non-Windows `uname`) and with the real `.env` (`cl` found, `cl` prints its banner) |
+| 2027-01-01 | Line endings are LF in the repository and in the working tree (`.gitattributes`: `* text=auto eol=lf`; binary assets excluded) | User switched the files to Unix EOL. Before, the working tree was CRLF (`core.autocrlf`); the CRLF rules of the patch scripts are obsolete |
 | 2026-12-31 | Iteration 1.3, round 7: the fire drawn 4 rows higher (`FIRE_VIEW_SHIFT_ROWS`), logs unchanged | User: raise the whole fire by 4 pixel rows, to show more of the hot part and more gradation toward the cold part. Renderer only; the simulation is not changed |
 | 2026-12-27 | Spark levels with three fires on macOS stay at 20 (Windows 37) | The compact pair budget of ncurses (cap 255) gives 20 levels; the user accepted them after the visual check in the Mac Terminal |
 | 2026-12-27 | Key C cycles the flames red, blue, green, red. Red is the start (the orange fire) | User request (iteration 2) |
@@ -705,3 +706,8 @@ Entries are in chronological order. Pre-compaction checkpoints are merged into t
 
 - **State (user):** git updated (HEAD `8ff22ad updated macos version`), tag `1.3.0` created, deploy done for Windows and macOS, tests on the Mac concluded locally: all ok.
 - **Agent check:** working tree clean at the start of this entry; tag `1.3.0` present.
+
+### 2027-01-01 — Line endings switched to LF
+
+- **User:** converted all files to Unix EOL. `git ls-files --eol` now shows `i/lf w/lf` for every text file; `git status` is clean; `.gitattributes` (`* text=auto eol=lf`) is unchanged since `d8cef6c`.
+- **Agent:** checked only (read-only). Files patched earlier with CRLF checks are LF now; the trap about CRLF in section 2 is replaced.
