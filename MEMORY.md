@@ -21,8 +21,8 @@ Long-term memory. Stable rules live in `AGENTS.md`. This file keeps the descript
 
 > Overwritten at every checkpoint (skill `memory-updater`). History lives in the session log.
 
-- **Updated on:** 2027-01-01 (checkpoint 44, before compaction; after the pull of the Windows side, `d2e6e9a updated macos ver.` and `44143ad updated script env`, merge `3addb7e`). The macOS verification of 1.3.0 is written again here: it was lost in the pull (see the log entry of this date).
-- **Goal:** keep the project restartable cold: releases 1.0.0, 1.1.0 and 1.2.0 are out (old tags, to be recreated in the new repository); version 1.3.0 (graphics: logs and flames) is built and verified on Windows and on the Mac, and the zips are ready; waiting for the user's tag `1.3.0` and the upload.
+- **Updated on:** 2027-01-01 (checkpoint 45; after the user's tag and uploads). HEAD `8ff22ad updated macos version`, tag `1.3.0` created by the user.
+- **Goal:** keep the project restartable cold. Releases 1.0.0, 1.1.0 and 1.2.0 are out (old tags, not in this repository). Version 1.3.0 (graphics: logs and flames) is published: tag `1.3.0`, zips for Windows and macOS uploaded; tests on the Mac concluded by the user.
 - **Version:** 1.3.0 in `CMakeLists.txt`, `CHANGELOG.md`, `README.md` and the site `docs/index.html`; committed in the recreated repository (`d8cef6c init repo` holds the 1.3.0 sources and the fixed `py_env.sh`; `6e14acb` adds the sub-module links). Tag `1.3.0` not created yet.
 - **Done:**
   - 1.3.0 (graphics only; simulation logic as before, except the wider flame base `FIRE_BED_WIDTH_RATIO` 0.65): `src/log_bed.c` (pure) draws one log as a cylinder with six light levels, rounded ends, jagged top rising to the right (6-8 rows, at most 40% of the terminal rows), bark streaks, charred tongues, embers and fire licks; the log lowers as the wood burns (`fire_sim_wood_permille`); it stands on the last terminal row, under the grey status bar (kept as it was); the flames are drawn 12% of the height higher (max 4 rows) with a vertical blend (`fire_sim_view_heat`), base fixed. Audited (code-audit) and all findings applied. Mutation 310 killed, 27 survivors (26 accepted plus the equivalent `f137`).
@@ -32,9 +32,9 @@ Long-term memory. Stable rules live in `AGENTS.md`. This file keeps the descript
   - Audio: miniaudio, FLAC embedded at build time, sound events, mute, quit splash, `--no-audio`. Sounds replaced by the user: all eight files in `assets/` are the user's now.
   - macOS port: build with ncurses 6.6 from the submodule (CMake `ExternalProject`), spark colour pair budget (32 levels on macOS, 37 on Windows), sanitizers clean.
   - Release package: `release-package` skill (`make_release.py`), zips for Windows and macOS. The user tested and published on GitHub.
-- **In progress:** nothing in the code. 1.3.0 verified on the Mac (2027-01-01, from a clean `build/`): Release build 0 warnings, CTest 12/12, `--help` ok, 19 spark levels measured. The Windows side was verified by the user. Pending for the user: tag `1.3.0`, upload of both zips.
-- **Next steps:** (1) user: tag `1.3.0` on the commit that holds the 1.3.0 code (`3addb7e` or later); upload `tmp/release/little_fire-1.3.0-macos-arm64.zip` and `tmp/release/little_fire-1.3.0-windows-x64.zip` to GitHub; (2) the site screenshots in `assets/img_*.png` show the old logs: the user may retake them (the site shows whatever is in `assets/`); (3) recreate the old tags `1.0.0`, `1.1.0`, `1.2.0` only if wanted (not in this repository); (4) later, on request only: Linux, DYING and EMBERS timing, `mutate_posix.py` docstring, condensing `MEMORY.md` (about 93 KB; not now, user decision).
-- **Uncommitted changes:** `MEMORY.md` (this checkpoint only). HEAD `3addb7e`; no other file is changed. Run `git status --short`, `git log --oneline -3` and `git tag -l` first. The sub-modules are unchanged.
+- **In progress:** nothing. 1.3.0 is released and verified on Windows and on the Mac.
+- **Next steps:** (1) on request only: the site screenshots in `assets/img_*.png` show the old logs; (2) recreate the old tags `1.0.0`, `1.1.0`, `1.2.0` only if wanted (not in this repository); (3) condensing `MEMORY.md` (about 96 KB; user decision: not now); (4) later, on request: Linux, DYING and EMBERS timing, `mutate_posix.py` docstring.
+- **Uncommitted changes:** `MEMORY.md` (this checkpoint only). The user commits.
 - **Release (current):**
   - 1.3.0 macOS (built 2027-01-01 from a clean `build/`, Release, log `tmp/release_130_mac.log`): `tmp/release/little_fire-1.3.0-macos-arm64.zip`, 3177033 bytes, SHA-256 `83d3c2251b6b5e74aa5bbc39846c73a2be80034044d7b610ed6701b7e691b0a3`; contents the binary (3692264 bytes) and `LICENSE`. Checks: 0 warnings, CTest 12/12, `--help` ok, system libraries only. The zip was run from a pty: the screen saver assertion is present while running and gone after `Q`.
   - 1.3.0 Windows (rebuilt 2027-01-01 after the repository was recreated): `tmp/release/little_fire-1.3.0-windows-x64.zip`, 3058 KiB, SHA-256 `6b51f0b2179e02924a8673a4d0a12add783ed0fbeee764b8eeed749ebf79acb3`; contents `little_fire.exe` (3526656 bytes; equals `build/little_fire.exe`) and `LICENSE`. The previous zip (`1d78552f…7a07`) differs only in the PE timestamps (4 bytes at offset 264 and 3 bytes near the end): same code. 1.3.0 macOS: see above.
@@ -700,3 +700,8 @@ Entries are in chronological order. Pre-compaction checkpoints are merged into t
 - **Request (user):** prepare the compaction after the pull of the Windows version (`3addb7e`).
 - **Checked:** the pull brought `AGENTS.md` (the `MSVC_BIN_PATHS` note for `cl`), `py_env.sh` (the folders of `MSVC_BIN_PATHS` go to `PATH`) and the Windows `MEMORY.md`. Tree clean at the start; now only `MEMORY.md` is modified by this checkpoint.
 - **Consistency:** `check_consistency.py` run after the update (see the result reported in the session).
+
+### 2027-01-01 — 1.3.0 published
+
+- **State (user):** git updated (HEAD `8ff22ad updated macos version`), tag `1.3.0` created, deploy done for Windows and macOS, tests on the Mac concluded locally: all ok.
+- **Agent check:** working tree clean at the start of this entry; tag `1.3.0` present.
