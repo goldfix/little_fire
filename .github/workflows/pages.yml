@@ -1,0 +1,55 @@
+# Publishes the site to GitHub Pages: the page in docs/ and the screenshots in assets/.
+# Runs on every push to main, and can also be started by hand from the Actions tab.
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Only one deployment runs at a time. A deployment that is already running is not cancelled.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# Default for every job: read the repository, nothing else.
+permissions:
+  contents: read
+
+jobs:
+  # Job 1: build the site folder and store it as an artifact.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      # The site is the copy of docs/ plus the screenshots from assets/ (one copy of each file).
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/assets
+          cp -R docs/. _site/
+          cp assets/img_*.png _site/assets/
+
+      - name: Upload the site as a Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  # Job 2: publish the artifact. It needs the permissions to write to Pages.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

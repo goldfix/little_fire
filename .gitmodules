@@ -1,0 +1,9 @@
+[submodule "source_app/ncurses"]
+	path = source_app/ncurses
+	url = git@github.com:goldfix/ncurses.git
+[submodule "source_app/PDCursesMod"]
+	path = source_app/PDCursesMod
+	url = https://github.com/Bill-Gray/PDCursesMod.git
+[submodule "source_app/miniaudio"]
+	path = source_app/miniaudio
+	url = https://github.com/mackron/miniaudio.git

@@ -1,0 +1,15 @@
+# Line endings: the repository stores LF; working files also use LF on every platform.
+# This overrides core.autocrlf, so shell scripts keep working in Git Bash after a checkout.
+* text=auto eol=lf
+
+# Binary files: never converted.
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.zip binary
+*.exe binary
+*.dll binary
+*.lib binary

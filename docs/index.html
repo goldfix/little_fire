@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>little_fire - a campfire in your terminal</title>
+<meta name="description" content="little_fire is a terminal campfire simulator written in pure C11. Flames, sparks, smoke and the crackle of the fire, in the console.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1c2 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3C8 6 7 4 8 1z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/console.css">
+</head>
+<body>
+
+<header class="hero">
+  <figure class="window hero-window">
+    <div class="titlebar"><span class="dots" aria-hidden="true"></span>little_fire</div>
+    <img src="assets/img_1.png" alt="Red flames with sparks rising from a row of logs">
+  </figure>
+  <div class="hero-text">
+    <p class="kicker">terminal campfire simulator</p>
+    <h1>little_fire</h1>
+    <p class="lead">Flames, embers, sparks and smoke in your console, with the crackle of a real fire. Written in pure C11.</p>
+    <p class="actions">
+      <a class="button" href="#install">Install</a>
+      <a class="button ghost" href="https://github.com/goldfix/little_fire">Source on GitHub</a>
+    </p>
+  </div>
+</header>
+
+<main>
+
+<section id="about">
+  <h2>What it is</h2>
+  <div class="feature">
+    <div class="copy">
+      <p>little_fire is a fire for the terminal. It draws the flames with characters and 256 colours, moves them 60 times per second, and plays the sound of the fire. You add logs, light the fire, and watch it burn down.</p>
+      <p>It is also an experiment: how far can a plain console program be pushed with colour, smooth animation, a window that resizes, and sound? The fire is only the subject.</p>
+      <p>The status bar at the bottom shows the state of the fire and how many logs are burning.</p>
+      <p class="note">Version 1.3.0. Tested in the Windows console and in Terminal on macOS (Apple Silicon). Linux is not tested yet.</p>
+    </div>
+    <figure class="window">
+      <div class="titlebar"><span class="dots" aria-hidden="true"></span>little_fire - burning, 2 logs</div>
+      <img src="assets/img_2.png" alt="Blue flames with the status bar at the bottom: BURNING, Logs 2/3" loading="lazy">
+      <figcaption>Blue flames (key <kbd>C</kbd>). The status bar shows BURNING and the logs.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <p>Requirements: a terminal window of at least 24 columns by 10 lines.</p>
+
+  <h3>Windows</h3>
+  <ol>
+    <li>Download <code>little_fire-1.3.0-windows-x64.zip</code> from the <a href="https://github.com/goldfix/little_fire/releases">releases page</a>.</li>
+    <li>Unzip it.</li>
+    <li>Open a console window in that folder and run <code>little_fire.exe</code>.</li>
+  </ol>
+
+  <h3>macOS (Apple Silicon)</h3>
+  <ol>
+    <li>Download <code>little_fire-1.3.0-macos-arm64.zip</code> from the <a href="https://github.com/goldfix/little_fire/releases">releases page</a>.</li>
+    <li>Unzip it, open Terminal in that folder and run <code>./little_fire</code>. If it does not start, run <code>chmod +x little_fire</code> first.</li>
+  </ol>
+
+  <h3>Build from source</h3>
+  <p>You need CMake, Ninja and a C compiler: MSVC on Windows (from a Developer Command Prompt), AppleClang on macOS.</p>
+  <pre><code>$ git clone --recurse-submodules https://github.com/goldfix/little_fire.git
+$ cd little_fire
+$ cmake -S . -B build -G Ninja
+$ cmake --build build
+$ ./build/little_fire          # Windows: build\little_fire.exe</code></pre>
+  <p>Tests run with CTest: <code>ctest --test-dir build --output-on-failure</code>.</p>
+</section>
+
+<section id="commands">
+  <h2>Commands</h2>
+
+  <h3>Command line</h3>
+  <pre><code>little_fire [options]
+
+  -f, --fast     debug time acceleration (1 simulated minute = 2 real seconds)
+  -s, --stats    show frame rate and frame times in the status bar
+      --no-audio run silently (do not open the sound device)
+  -h, --help     show the usage and exit</code></pre>
+  <div class="feature reverse">
+    <div class="copy">
+      <p><code>--fast</code> speeds up the time of the fire, so you can see the whole cycle quickly. It is meant for testing.</p>
+      <p><code>--stats</code> keeps the status bar on screen and shows the frame rate and frame times in it.</p>
+    </div>
+    <figure class="window">
+      <div class="titlebar"><span class="dots" aria-hidden="true"></span>little_fire --fast</div>
+      <img src="assets/img_5.png" alt="Fire in fast mode, run with the --fast option" loading="lazy">
+      <figcaption>Fast mode (<code>--fast</code>).</figcaption>
+    </figure>
+  </div>
+
+  <h3>Keys</h3>
+  <p>Keys are not case sensitive.</p>
+  <table>
+    <thead><tr><th>Key</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>L</kbd> or <kbd>Space</kbd></td><td>Add a log (at most 3)</td></tr>
+      <tr><td><kbd>A</kbd></td><td>Light the fire (needs a log)</td></tr>
+      <tr><td><kbd>B</kbd></td><td>Blow on the fire: taller flames, faster burning, more sparks</td></tr>
+      <tr><td><kbd>C</kbd></td><td>Change the flame colour: red, blue, green, red (each change takes 4 seconds)</td></tr>
+      <tr><td><kbd>S</kbd></td><td>Put the fire out (gradual: smoke rises for 45 seconds)</td></tr>
+      <tr><td><kbd>M</kbd></td><td>Mute or unmute the sound</td></tr>
+      <tr><td><kbd>I</kbd></td><td>Show the status bar for 5 seconds</td></tr>
+      <tr><td><kbd>H</kbd> or <kbd>?</kbd></td><td>Show or hide the help overlay</td></tr>
+      <tr><td><kbd>Q</kbd> or <kbd>Esc</kbd></td><td>Quit</td></tr>
+    </tbody>
+  </table>
+
+  <div class="feature">
+    <div class="copy">
+      <h3>Flame colours</h3>
+      <p>Press <kbd>C</kbd> to change the colour of the flames: red, blue, green, then red again. The change is gradual, and the sparks take the new colour too.</p>
+    </div>
+    <figure class="window">
+      <div class="titlebar"><span class="dots" aria-hidden="true"></span>little_fire - green</div>
+      <img src="assets/img_3.png" alt="Green flames" loading="lazy">
+      <figcaption>Green flames: the third colour of the <kbd>C</kbd> cycle.</figcaption>
+    </figure>
+  </div>
+
+  <div class="feature reverse">
+    <div class="copy">
+      <h3>Putting the fire out</h3>
+      <p>Press <kbd>S</kbd> and the fire does not go off at once. The smoke rises for 45 seconds while the flames fade. Logs cannot be added while the fire is being put out.</p>
+      <p>The fire cycle is: off, burning, dying, embers, off. A log added during dying or embers lights the fire again.</p>
+      <p>While the program runs, the screen saver does not start and the display stays on (Windows and macOS).</p>
+    </div>
+    <figure class="window">
+      <div class="titlebar"><span class="dots" aria-hidden="true"></span>little_fire - smoke</div>
+      <img src="assets/img_4.png" alt="Smoke rising from a fire that is going out" loading="lazy">
+      <figcaption>The fire going out: the status bar shows SMOKE.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="credits">
+  <h2>Credits</h2>
+  <p>Inspired by <a href="https://hammertail.itch.io/pixel-fireplace">Pixel Fireplace</a> by Ted Martens (Hammertail).</p>
+  <p>Built with <a href="https://github.com/Bill-Gray/PDCursesMod">PDCursesMod</a> (Windows), <a href="https://invisible-island.net/ncurses/">ncurses</a> (macOS) and <a href="https://miniaud.io/">miniaudio</a> (sound).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>little_fire 1.3.0 &middot; MIT License, see <a href="https://github.com/goldfix/little_fire/blob/main/LICENSE">LICENSE</a> &middot; <a href="https://github.com/goldfix/little_fire">Source on GitHub</a></p>
+</footer>
+
+</body>
+</html>
